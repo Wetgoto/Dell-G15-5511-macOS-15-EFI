@@ -1,0 +1,20 @@
+# 文本文件统一换行符，避免 autocrlf 改写
+* text=auto eol=lf
+
+# plist 是 XML 文本，但不做换行符转换，保持与原文件一致
+*.plist -text
+
+# 二进制文件：禁止任何转换与 diff
+*.aml   binary
+*.efi   binary
+*.kext  binary
+*.icns  binary
+*.bin   binary
+*.wav   binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+
+# 不让 GitHub 把 EFI 里的二进制误统计成 C 语言
+EFI/** linguist-detectable=false
+EFI/** linguist-vendored=true
