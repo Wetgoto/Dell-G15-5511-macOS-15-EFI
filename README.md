@@ -47,7 +47,9 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 └── README.md
 ```
 
-> 本仓库**只包含 EFI**。NullMoth NVIDIA 驱动（约 252 MB 的 `nullmoth-nvidia-2.7.1.tar.gz` 和配套安装器 `1401-Mac-2.7.1.zip`）体积超出 GitHub 单文件 100 MB 的限制，且属于独立的驱动发布包，请自行获取后按 `NullMoth/README.txt` 安装。
+> 本仓库**只包含 EFI**，不含 NullMoth NVIDIA 驱动（约 252 MB，超出 GitHub 单文件 100 MB 限制）。驱动请到 [nullmothsystems.com/zh/nvidia](https://nullmothsystems.com/zh/nvidia) 获取。
+>
+> 不想用 git 的话，[Releases](../../releases) 页有打包好的 `EFI.zip`，解压后就是完整的 `EFI` 目录，可直接拖到 ESP 分区。
 
 ---
 
@@ -102,6 +104,26 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 **Drivers（4）**：`HfsPlus.efi` `OpenCanopy.efi` `OpenRuntime.efi` `ResetNvramEntry.efi`
 **Tools（1）**：`NullMothSafe.efi`
 
+### 组件来源
+
+本仓库再分发了多个第三方项目编译出的二进制。如需源码或报告问题，请回到上游：
+
+| 组件 | 上游仓库 |
+| --- | --- |
+| `OpenCore.efi`、`BOOTx64.efi`、`Drivers/*`、`Resources/*` | [acidanthera/OpenCorePkg](https://github.com/acidanthera/OpenCorePkg) |
+| `Lilu` | [acidanthera/Lilu](https://github.com/acidanthera/Lilu) |
+| `VirtualSMC` 及其插件（`SMCProcessor` / `SMCSuperIO` / `SMCBatteryManager` / `SMCDellSensors` / `SMCLightSensor`） | [acidanthera/VirtualSMC](https://github.com/acidanthera/VirtualSMC) |
+| `WhateverGreen`、`AppleALC`、`CPUFriend`、`NVMeFix`、`RestrictEvents`、`BrightnessKeys` | [acidanthera](https://github.com/acidanthera) 各对应仓库 |
+| `AirportItlwm` / `itlwm` / `ForbiddenItlwm` / `IO80211FamilyLegacy` / `IOSkywalkFamily` | [OpenIntelWireless/itlwm](https://github.com/OpenIntelWireless/itlwm) |
+| `IntelBluetoothFirmware`、`IntelBTPatcher`、`BlueToolFixup` | [OpenIntelWireless](https://github.com/OpenIntelWireless)、[acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) |
+| `VoodooI2C` / `VoodooI2CHID`、`VoodooPS2Controller` | [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C)、[acidanthera/VoodooPS2](https://github.com/acidanthera/VoodooPS2) |
+| `USBToolBox`、`UTBDefault`、`UTBMap` | [USBToolBox](https://github.com/USBToolBox/tool) |
+| `AMFIPass` | [dhinakg/AMFIPass](https://github.com/dhinakg/AMFIPass) |
+| `RealtekRTL8111` | [Mieze/RTL8111_driver_for_OS_X](https://github.com/Mieze/RTL8111_driver_for_OS_X) |
+| `ACPI` 下的 SSDT | 社区常用补丁集，按需自行核对 |
+
+各组件的许可协议以对应上游仓库的 `LICENSE` 文件为准（OpenCore 系多为 BSD-3-Clause，无线 / 蓝牙相关 Kext 多为 GPL-2.0）。再分发这些二进制时请保留本来源说明，这是 GPL 类项目的合规要求。
+
 ---
 
 ## 序列号与 iServices
@@ -123,6 +145,19 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 3. 填好后先在本地验证 iMessage 是否可用，再决定要不要提交
 
 本仓库公开版本的这几个字段已替换为占位值，**直接使用不会损坏系统，但 iServices 需要你自己填**。
+
+---
+
+## 安全提示：SIP 与 AMFI
+
+为了加载未签名驱动，本配置在 `config.plist` 中做了以下取舍，你需要知道它意味着什么：
+
+| 设置 | 值 | 影响 |
+| --- | --- | --- |
+| `NVRAM > boot-args` 中的 `csr-active-config` | `0xFFF` | **系统完整性保护（SIP）完全关闭** |
+| `boot-args` 中的 `amfi=0x80`、`amfi_get_out_of_my_way=0x1` | 已启用 | **绕过 AMFI，允许未签名内核扩展** |
+
+结果是这台机器长期处于系统防护被削弱的状态，运行来源不明软件的风险高于普通 macOS 安装。请只在你清楚并接受这个取舍时使用；不需要独显驱动时可以移除这些参数后再引导。
 
 ---
 

@@ -11,3 +11,14 @@ desktop.ini
 
 # ── 本地个人配置，不入库 ──
 config.plist.personal
+config.plist.original-*
+system-profile.json
+
+# ── 防止误提交大文件（GitHub 单文件上限 100 MB）──
+*.zip
+*.tar.gz
+*.tar
+*.7z
+*.dmg
+*.iso
+*.vmdk
