@@ -49,7 +49,7 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 
 > 本仓库**只包含 EFI**，不含 NullMoth NVIDIA 驱动（约 252 MB，超出 GitHub 单文件 100 MB 限制）。驱动请到 [nullmothsystems.com/zh/nvidia](https://nullmothsystems.com/zh/nvidia) 获取。
 >
-> 不想用 git 的话，[Releases](../../releases) 页有打包好的 `EFI.zip`，解压后就是完整的 `EFI` 目录，可直接拖到 ESP 分区。
+> 不想用 git 的话，[Releases](../../releases) 页有打包好的 `Dell-G15-5511-EFI-v1.0.zip`，解压后就是完整的 `EFI` 目录，可直接拖到 ESP 分区。
 
 ---
 
