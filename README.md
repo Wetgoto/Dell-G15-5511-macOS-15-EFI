@@ -3,6 +3,7 @@
 Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 **macOS 15 (Sequoia)**，并配套 NullMoth NVIDIA 驱动解决 RTX 3060 的图形输出。
 
 > 这份配置只对 **G15 5511 / i7-11800H / HM570** 这套硬件负责。同型号不同批次（网卡、NVMe、屏幕）可能需要微调，请勿直接用于其它机型。
+> 注意：需要在BIOS里关闭核显才能正常使用nullmoth的NVIDIA驱动，详细请见https://nullmothsystems.com/zh/nvidia。
 
 ---
 
@@ -50,6 +51,18 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 
 ---
 
+#目前状况：
+
+-1.WIFI正常工作（原厂AX201无线网卡），有线网卡工作正常。
+-2.Aidrop仅支持mac向其他设备投送，向mac投送只能搜索到，无法投送。
+-3.Nullmoth可以正常工作。
+-4.声卡耳机/扬声器正常。
+-5.麦克风工作不正常。
+-6.内屏亮度调节正常。
+-7.USB MAP已做好，所有USB正常。
+
+---
+
 ## 使用方法
 
 1. 准备一个 ≥16 GB 的 U 盘，用 `diskpart` 或「磁盘管理」格式化为 **FAT32** 并分配盘符。
@@ -62,11 +75,7 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 4. 安装 macOS，首次进系统后：
    - 用 **OpenCore Configurator / ProperTree** 打开 `EFI/OC/config.plist`，按需换成你自己的序列号（见下节）
    - 把 `EFI` 从 U 盘搬到硬盘 ESP，替换掉原来的 `EFI` 目录
-5. 安装 NVIDIA 驱动：解压 NullMoth 包，按其中 `README.txt` 执行
-   ```bash
-   tar -xzf nullmoth-nvidia-2.7.1.tar.gz && cd pkgroot && sudo ./install.sh
-   ```
-   或直接用 `1401-Mac-2.7.1.zip` 的图形安装器。
+5. 安装 NVIDIA 驱动：详见https://nullmothsystems.com/zh/nvidia
 
 ---
 
@@ -121,7 +130,8 @@ Dell G15 5511 的黑苹果 OpenCore 引导配置，已在本机实测可引导 *
 
 - 独显 RTX 3060 依赖 NullMoth 驱动，非 Apple 原生支持，升级 macOS 大版本前请先确认驱动兼容性。
 - `config.plist` 的若干历史快照（`config.plist.before-*` / `config.plist.nullmoth-*`）含真实序列号，已从仓库中剔除，只保留当前这一份。
-- 无线方案为 `itlwm` + `HeliPort`（或 `AirportItlwm`，二选一，注意不要同时启用两个）。
+- 无线方案为 `itlwm` + `HeliPort`
+- 目前核显没有驱动，使用需要在BIOS里关闭核显。
 
 ## 免责声明
 
